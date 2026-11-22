@@ -1,22 +1,31 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap');
 @import "tailwindcss";
 
-/* Design tokens — use as bg-paper, text-ink, text-sage, border-line, etc. */
+/* Design tokens: use as bg-brand, text-accent, border-line, etc. */
 @theme {
-  --color-paper: #f8f7f4;
-  --color-stone: #eeece6;
-  --color-line: #e5e3dc;
-  --color-ink: #232321;
-  --color-muted: #66665f;
-  --color-faint: #9a9a91;
-  --color-sage: #747b66;
-  --color-sage-soft: #dce2d1;
+  /* Facebook blue: main accent on light sections and the hero colour block. */
+  --color-brand: #0866ff;
+  --color-brand-soft: #e7f0ff;
+  /* NVIDIA green: headlines and highlights on dark sections. */
+  --color-accent: #76b900;
+  --color-accent-deep: #5f9600;
+  /* Near-black base for the hero, contact and footer. */
+  --color-night: #0f1012;
+
+  --color-paper: #f7f8fa;
+  --color-stone: #eef0f3;
+  --color-line: #e2e5ea;
+  --color-ink: #111418;
+  --color-muted: #5a606b;
+  --color-faint: #9aa0aa;
 
   --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Sora', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
+  /* Side gutter for every section; the hero colour block lines up with it. */
+  --gutter: 1.5rem;
   font-family: var(--font-sans);
   color: var(--color-ink);
   background: var(--color-paper);
@@ -25,9 +34,25 @@
   -webkit-font-smoothing: antialiased;
 }
 
+@media (min-width: 640px) {
+  :root { --gutter: 2.5rem; }
+}
+@media (min-width: 1024px) {
+  :root { --gutter: 4rem; }
+}
+@media (min-width: 1536px) {
+  :root { --gutter: 5rem; }
+}
+
 html {
+  /*
+   * Fluid base size: 16px on phones and laptops, easing up to ~19px on large monitors.
+   * Every rem-based size (text, spacing, max-widths) scales with it, so the layout keeps
+   * its proportions when it is stretched across a wide screen.
+   */
+  font-size: clamp(1rem, 0.7rem + 0.4vw, 1.1875rem);
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -35,6 +60,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background: var(--color-paper);
+  overflow-x: hidden;
 }
 
 * {
@@ -42,16 +68,29 @@ body {
 }
 
 ::selection {
-  background: var(--color-sage-soft);
+  background: var(--color-accent);
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 1px solid var(--color-sage);
+  outline: 2px solid var(--color-brand);
   outline-offset: 4px;
 }
 
 @layer components {
+  /* Page container shared by every section. */
+  /* Full-width: only a side gutter, which grows a little on bigger screens. */
+  .container-page {
+    width: 100%;
+    padding-inline: var(--gutter);
+  }
+
+  /* Dotted grid used as a decorative accent. Set the dot colour with `color`. */
+  .dot-grid {
+    background-image: radial-gradient(currentColor 1.4px, transparent 1.6px);
+    background-size: 16px 16px;
+  }
+
   /* Hairline underline that draws in on hover */
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);
@@ -63,16 +102,6 @@ body {
   .link-underline:hover,
   .link-underline:focus-visible {
     background-size: 100% 1px;
-  }
-
-  /* Persistent underline that thickens slightly on hover */
-  .link-solid {
-    border-bottom: 1px solid currentColor;
-    padding-bottom: 2px;
-    transition: color 0.2s ease, border-color 0.2s ease;
-  }
-  .link-solid:hover {
-    color: var(--color-sage);
   }
 }
 
