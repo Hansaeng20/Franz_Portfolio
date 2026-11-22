@@ -1,4 +1,3 @@
-
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -11,21 +10,23 @@ import Footer from './components/Footer'
 
 function App() {
   return (
-    <div className="mx-auto max-w-5xl px-6 sm:px-10 lg:px-12">
+    <>
       <Navbar />
 
       <main>
         <Hero />
         <About />
         <Projects />
-        <Gallery />
+        <div className="bg-white">
+          <Gallery />
+        </div>
         <Skills />
         <Certifications />
         <Contact />
       </main>
 
       <Footer />
-    </div>
+    </>
   )
 }
 

@@ -2,7 +2,7 @@
 export const profile = {
     name: 'Franz Romeo Isaac Llanes',
     shortName: 'Franz Llanes',
-    role: 'IT Student | Backend & Infrastructure',
+    role: 'Full Stack Developer | Backend & Network Security',
     email: 'franzromeoisaacllanes@gmail.com',
     location: 'Angeles City, Pampanga',
     github: 'https://github.com/Hansaeng20',
@@ -12,7 +12,7 @@ export const profile = {
         'I develop web applications and explore the systems behind them — from backend APIs to Linux servers and network infrastructure.',
 
     about:
-        "I'm a fourth-year Information Technology student at National University, majoring in Mobile and Web Applications. My interests include backend development, infrastructure, networking, and cybersecurity.",
+        "I'm an Information Technology graduate of National University, with a major in Mobile and Web Applications. My interests include full stack development, AI integration, API and backend development, network security, and server-side deployment and maintenance.",
 }
 
 export const projects = [
@@ -70,20 +70,83 @@ export const projects = [
 
 export const skills = [
     {
+        category: 'Frontend Development',
+        items: ['React.js', 'React Native', 'Tailwind CSS', 'Next.js', 'Vite', 'Capacitor'],
+    },
+    {
         category: 'Backend Development',
-        items: ['Laravel', 'PHP', 'REST APIs', 'SQL', 'API Authentication'],
+        items: [
+            'Python',
+            'PHP',
+            'TypeScript/JavaScript',
+            'FastAPI',
+            'REST APIs',
+            'Laravel',
+            'Node.js',
+            'Java',
+            'C#',
+            'C++',
+            'SQL',
+            'API Authentication',
+        ],
+    },
+    {
+        category: 'Databases',
+        items: [
+            'MySQL/MariaDB',
+            'PostgreSQL',
+            'Firebase Firestore',
+            'MongoDB',
+            'Supabase PostgreSQL',
+        ],
+    },
+    {
+        category: 'Mobile Development',
+        items: ['React Native', 'Expo', 'Flutter'],
     },
     {
         category: 'Server & Infrastructure',
-        items: ['Linux', 'Nginx', 'Cloudflare', 'Production Deployment'],
+        items: [
+            'Ubuntu Server',
+            'Nginx',
+            'Cloudflare',
+            'Linux',
+            'Vercel',
+            'Supabase',
+            'Production Deployment',
+        ],
     },
     {
         category: 'Networking & Security',
-        items: ['IPv4/IPv6', 'OSPF', 'VLANs', 'SSH', 'ACLs'],
+        items: [
+            'TCP/IP',
+            'DNS',
+            'HTTP/HTTPS',
+            'SSH',
+            'Routing & Switching',
+            'IPv4/IPv6',
+            'OSPF',
+            'EIGRP',
+            'VLANs',
+            'ACLs',
+            'SHA-256',
+        ],
     },
     {
-        category: 'Development Tools',
-        items: ['Git', 'GitHub', 'Postman', 'VS Code', 'Cisco Packet Tracer'],
+        category: 'DevOps & Development Tools',
+        items: [
+            'Git & GitHub',
+            'Git Bash',
+            'GitHub Actions',
+            'Python Virtual Environment',
+            'Playwright',
+            'Alembic',
+            'Postman',
+            'VS Code',
+            'Android Studio',
+            'Notion',
+            'Cisco Packet Tracer',
+        ],
     },
 ]
 
