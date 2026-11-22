@@ -22,7 +22,7 @@ function Badge({ certification }: { certification: Certification }) {
                 src={certification.badge}
                 alt={`${certification.name} badge`}
                 loading="lazy"
-                className="size-10 object-contain"
+                className="size-11 shrink-0 object-contain sm:size-14"
             />
         )
     }
@@ -31,11 +31,22 @@ function Badge({ certification }: { certification: Certification }) {
     return (
         <span
             aria-hidden="true"
-            className="flex size-10 items-center justify-center rounded-full border border-line bg-stone text-muted transition-colors group-hover:border-sage group-hover:text-sage"
+            className="flex size-11 shrink-0 items-center sm:size-14 justify-center rounded-full border border-line bg-stone text-muted transition-colors group-hover:border-brand group-hover:text-brand"
         >
-            <Icon className="size-[18px]" />
+            <Icon className="size-6" />
         </span>
     )
+}
+
+/**
+ * Column span for the last card so it fills whatever is left of its row
+ * (2 columns on sm, 3 on lg, 4 on 2xl). Class names are written out in full so Tailwind picks them up.
+ */
+function fillLastRow(count: number) {
+    const sm = ['', 'sm:col-span-2'][count % 2]
+    const lg = ['lg:col-span-1', 'lg:col-span-3', 'lg:col-span-2'][count % 3]
+    const xxl = ['2xl:col-span-1', '2xl:col-span-4', '2xl:col-span-3', '2xl:col-span-2'][count % 4]
+    return `${sm} ${lg} ${xxl}`.trim()
 }
 
 export default function Certifications() {
@@ -46,44 +57,58 @@ export default function Certifications() {
             label="Credentials"
             title="Certifications"
         >
-            <Reveal>
-                <ul className="border-b border-line">
-                    {certifications.map((certification) => {
-                        const name = certification.url ? (
-                            <a
-                                href={certification.url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="underline-offset-4 hover:underline"
-                            >
-                                {certification.name}
-                            </a>
-                        ) : (
-                            certification.name
-                        )
-
-                        return (
-                            <li
-                                key={certification.name}
-                                className="group grid grid-cols-[40px_1fr_auto] items-center gap-x-4 border-t border-line py-4 sm:grid-cols-[40px_1fr_140px_80px] sm:gap-x-6"
-                            >
-                                <Badge certification={certification} />
-                                <div className="min-w-0 sm:contents">
-                                    <p className="text-[15px] text-ink transition-colors group-hover:text-sage">
-                                        {name}
-                                    </p>
-                                    <p className="mt-1 text-xs text-faint sm:mt-0 sm:text-sm sm:text-muted">
-                                        {certification.issuer}
-                                    </p>
-                                </div>
-                                <p className="text-right text-xs tabular-nums text-faint">
-                                    {certification.date}
-                                </p>
-                            </li>
-                        )
-                    })}
-                </ul>
-            </Reveal>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+                {certifications.map((certification, i) => (
+                    <li
+                        key={certification.name}
+                        className={i === certifications.length - 1 ? fillLastRow(certifications.length) : undefined}
+                    >
+                        <Reveal delay={(i % 4) * 0.04} className="h-full">
+                            <CertificationCard certification={certification} />
+                        </Reveal>
+                    </li>
+                ))}
+            </ul>
         </Section>
+    )
+}
+
+function CertificationCard({ certification }: { certification: Certification }) {
+    return (
+        <article className="group relative flex h-full items-center gap-3 border border-line bg-white p-3.5 sm:gap-4 sm:p-4 transition duration-300 hover:-translate-y-0.5 hover:border-brand hover:shadow-[5px_5px_0_var(--color-brand)]">
+            <Badge certification={certification} />
+
+            <div className="min-w-0 flex-1">
+                <h3 className="text-sm leading-snug font-semibold text-ink transition-colors group-hover:text-brand">
+                    {certification.url ? (
+                        // The link covers the whole card, so anywhere on it opens the credential.
+                        <a
+                            href={certification.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="after:absolute after:inset-0"
+                        >
+                            {certification.name}
+                        </a>
+                    ) : (
+                        certification.name
+                    )}
+                </h3>
+                <p className="mt-1 text-xs text-muted">
+                    {certification.issuer}
+                    <span className="mx-1.5 text-faint">·</span>
+                    <span className="tabular-nums">{certification.date}</span>
+                </p>
+            </div>
+
+            {certification.url && (
+                <span
+                    aria-hidden="true"
+                    className="self-start text-sm text-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
+                >
+                    ↗
+                </span>
+            )}
+        </article>
     )
 }
